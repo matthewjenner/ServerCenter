@@ -101,7 +101,7 @@ newer) major. Do not copy version numbers from sibling repos.
   (`Docs/phase-0-contracts.md`).
 - **`Docs/workplan.md` is the living tracker.** At each phase/slice boundary: check off items,
   refresh Current State, and append to the Decisions Log. Read it first on a cold start.
-- **Ship small.** Build, test, and document each step; `dotnet test ServerCenter.slnx` must be green
+- **Ship small.** Build, test, and document each step; `dotnet test --solution ServerCenter.slnx` must be green
   before a step is declared done.
 - An intermittent test failure is a **real race**, not "transient" - chase it. See
   `Docs/testing.md`.

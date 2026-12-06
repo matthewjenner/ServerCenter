@@ -55,10 +55,10 @@ jobs:
           fi
 
       # Only install the SDK if we are actually going to build/publish this version.
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@v6
         if: steps.tag-check.outputs.SKIP == 'false'
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: global.json
 
       - name: Test (agent-relevant projects)
         if: steps.tag-check.outputs.SKIP == 'false'
@@ -67,7 +67,7 @@ jobs:
               Tests/ServerCenter.Core.Tests \
               Tests/ServerCenter.Controller.Tests \
               Tests/ServerCenter.Integration.Tests; do
-              dotnet test "$project" --configuration Release
+              dotnet test --project "$project" --configuration Release
           done
 
       - name: Package agent (linux-x64)

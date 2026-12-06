@@ -233,9 +233,9 @@ Decisions Log / Known Edges before starting the next phase (house rule:
   (`Src`, `Tests`, `Contracts`, `Docs`).
 - Transport auth: mTLS, controller as private CA (identity is controller-owned; seam left
   for a future agent-held-key provider).
-- Packages: newest stable (`prefer-latest-packages`). Avalonia is on 12.x (12.1.0) - the
-  inherited 11.x pin was stale, its DataGrid blocker is resolved (DataGrid ships in lockstep
-  with core 12.x). Test assertions use AwesomeAssertions (FA >= 7 is paid). Central Package
+- Packages: newest stable (`prefer-latest-packages`). Avalonia is on 12.x (core 12.2.1,
+  DataGrid 12.1.2 - DataGrid now versions separately; its newest targets Avalonia >= 12.1.0).
+  Test assertions use AwesomeAssertions (FA >= 7 is paid). Central Package
   Management in `Directory.Packages.props`; re-verify on any bulk dependency bump.
 - Windows-side `.ps1` build/deploy scripts must be PowerShell 5.x compatible (ASCII only,
   no `??`) - relevant from Phase 8.

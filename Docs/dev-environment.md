@@ -6,7 +6,7 @@ Practical notes for building, running, and deploying ServerCenter. ASCII punctua
 
 ```bash
 dotnet build ServerCenter.slnx      # full build of all 15 projects
-dotnet test  ServerCenter.slnx      # 249 tests across 6 test projects
+dotnet test --solution ServerCenter.slnx   # 336 tests across 6 test projects (MTP runner, see global.json)
 ```
 
 `dotnet build ServerCenter.slnx` is the source of truth. It is a full MSBuild that runs every code

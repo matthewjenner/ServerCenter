@@ -57,14 +57,14 @@ jobs:
           fi
 
       # Only install the SDK if we are actually going to build/publish this version.
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@v6
         if: steps.tag-check.outputs.SKIP == 'false'
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: global.json
 
       - name: Test (UI)
         if: steps.tag-check.outputs.SKIP == 'false'
-        run: dotnet test Tests/ServerCenter.Ui.Tests --configuration Release
+        run: dotnet test --project Tests/ServerCenter.Ui.Tests --configuration Release
 
       - name: Publish (win-x64, self-contained)
         if: steps.tag-check.outputs.SKIP == 'false'
@@ -77,7 +77,7 @@ jobs:
 
       - name: Install Velopack CLI
         if: steps.tag-check.outputs.SKIP == 'false'
-        run: dotnet tool install -g vpk --version 1.2.0
+        run: dotnet tool install -g vpk --version 1.2.161
 
       - name: Pack with Velopack
         if: steps.tag-check.outputs.SKIP == 'false'
